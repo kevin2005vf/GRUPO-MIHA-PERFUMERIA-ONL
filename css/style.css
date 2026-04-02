@@ -1,0 +1,84 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+    font-family: 'Helvetica Neue', Arial, sans-serif; 
+    background: #fff; color: #000; overflow-x: hidden; line-height: 1.6; 
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; width: 100%; }
+
+/* Navbar */
+header { 
+    background: #000; color: #fff; padding: 15px 0; position: sticky; top: 0; z-index: 1000; 
+    border-bottom: 1px solid #c5a059; 
+}
+.navbar { display: flex; justify-content: space-between; align-items: center; }
+.nav-links a { color: #fff; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 11px; margin-right: 15px; }
+.nav-icons { display: flex; align-items: center; gap: 15px; }
+.icon-click { color: #fff; text-decoration: none; font-size: 20px; position: relative; }
+#cart-count { 
+    background: #c5a059; color: #000; font-size: 10px; padding: 2px 6px; 
+    border-radius: 50%; position: absolute; top: -10px; right: -10px; 
+}
+
+/* Buscador */
+.search-container { background: #f8f8f8; padding: 15px 0; border-bottom: 1px solid #eee; }
+#input-search { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; }
+
+/* Hero Logo al 100% */
+.hero-short { background: #000; text-align: center; width: 100%; }
+.hero-logo-main { width: 100%; max-width: 100%; height: auto; display: block; }
+.hero-action { background: #000; padding: 20px 20px 50px 20px; border-bottom: 2px solid #c5a059; }
+.btn-hero-scroll {
+    background: transparent; color: #c5a059; border: 2px solid #c5a059; 
+    padding: 15px 30px; font-weight: bold; text-transform: uppercase; cursor: pointer; font-size: 13px;
+}
+
+/* Info Empresa (Tu texto centrado) */
+.info-empresa { padding: 60px 20px; text-align: center; }
+.tagline { color: #c5a059; font-weight: bold; letter-spacing: 3px; display: block; margin-bottom: 15px; }
+.description-text { max-width: 700px; margin: 20px auto 0 auto; color: #555; font-size: 16px; }
+.description-text p { margin-bottom: 15px; }
+
+/* Grid de Productos */
+.product-grid { 
+    display: grid; grid-template-columns: repeat(1, 1fr); gap: 25px; padding-bottom: 60px; 
+}
+.product-card { border: 1px solid #eee; padding: 20px; text-align: center; background: #fff; }
+.product-card img { width: 100%; height: 280px; object-fit: contain; margin-bottom: 15px; }
+.product-card h3 { font-size: 15px; text-transform: uppercase; margin-bottom: 10px; min-height: 40px; }
+.precio { color: #c5a059; font-size: 20px; font-weight: bold; margin-bottom: 15px; }
+.btn-add-cart { background: #000; color: #fff; border: none; padding: 14px; width: 100%; cursor: pointer; font-weight: bold; font-size: 12px; }
+.btn-quick { background: #fff; border: 1px solid #000; padding: 10px; width: 100%; margin-top: 5px; cursor: pointer; font-size: 11px; }
+
+/* Contacto */
+.contacto-hero { 
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('../img/fondo.png.jpeg');
+    background-size: cover; background-position: center; color: #fff; padding: 80px 20px; text-align: center; 
+}
+.contacto-box { max-width: 500px; margin: 0 auto; border: 1px solid #c5a059; padding: 35px; background: rgba(0,0,0,0.6); }
+.contacto-botones { display: flex; flex-direction: column; gap: 10px; margin-top: 25px; }
+.btn-contacto { padding: 15px; text-decoration: none; color: #fff; font-weight: bold; border-radius: 4px; }
+.wa { background: #25d366; } .ig { background: #e1306c; }
+
+/* Carrito Modal */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); }
+.modal-content { 
+    background: #fff; position: absolute; bottom: 0; width: 100%; max-height: 85vh; 
+    border-radius: 20px 20px 0 0; display: flex; flex-direction: column; padding: 20px;
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.close { font-size: 30px; cursor: pointer; }
+.cart-body { overflow-y: auto; flex: 1; }
+.cart-item-row { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #f9f9f9; }
+.btn-remove { background: #ff4d4d; color: #fff; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+.btn-whatsapp-final { background: #25d366; color: #fff; border: none; padding: 18px; width: 100%; font-weight: bold; margin-top: 20px; font-size: 15px; }
+
+/* MEDIA QUERIES */
+@media (min-width: 768px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .modal-content { position: relative; margin: 5% auto; width: 500px; border-radius: 10px; bottom: auto; }
+    .contacto-botones { flex-direction: row; justify-content: center; }
+    .btn-contacto { width: 180px; }
+}
+@media (min-width: 1024px) {
+    .product-grid { grid-template-columns: repeat(4, 1fr); }
+}
